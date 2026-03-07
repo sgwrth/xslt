@@ -14,7 +14,7 @@ import tools.jackson.dataformat.xml.XmlMapper;
 @RestController
 @RequestMapping("test")
 public class TestController {
-    
+
     @GetMapping(value = "fabfour", produces = MediaType.APPLICATION_XML_VALUE)
     private String getFabFour() {
         final var names = List.of("John", "Paul", "George", "Ringo");
