@@ -1,6 +1,6 @@
 package dev.sgwrth.xslt.model;
 
-import tools.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+import com.fasterxml.jackson.annotation.JsonRootName;
 
-@JacksonXmlRootElement(localName = "Beatle")
+@JsonRootName(value = "Beatle")
 public record Beatle(String name, String instrument) {}
