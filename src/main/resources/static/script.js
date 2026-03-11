@@ -1,18 +1,18 @@
 const baseUrl = "http://localhost:8080";
 const xmlMimeType = "application/xml";
-const fabFourDiv = document.getElementById("fab-four");
+const fabFourDiv = document.getElementById("beatles");
 
 const xmlStringToDoc = (xmlString) => {
     return new DOMParser().parseFromString(xmlString, xmlMimeType);
 };
 
 const fetchFabFour = async () => {
-    const response = await fetch(`${baseUrl}/test/fabfour`);
+    const response = await fetch(`${baseUrl}/beatles`);
     return await response.text();
 };
 
 const fetchStylesheet = async () => {
-    const response = await fetch(`${baseUrl}/fabfour-style.xsl`);
+    const response = await fetch(`${baseUrl}/beatles.xsl`);
     return await response.text();
 };
 

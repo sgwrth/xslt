@@ -13,25 +13,25 @@ import dev.sgwrth.xslt.model.Beatle;
 import dev.sgwrth.xslt.model.BeatlesResponse;
 
 @RestController
-@RequestMapping("test")
-public class TestController {
+@RequestMapping("/")
+public class BeatlesController {
 
-    @GetMapping(value = "fabfour", produces = MediaType.APPLICATION_XML_VALUE)
+    @GetMapping(value = "beatles", produces = MediaType.APPLICATION_XML_VALUE)
     private BeatlesResponse getFabFour() {
         final var names = List.of("John", "Paul", "George", "Ringo");
         final var instruments = List.of("Guitar", "Bass", "Guitar", "Drums");
-        final var beatles = new ArrayList<HashMap<String, String>>();
+        final var namesAndInstruments = new ArrayList<HashMap<String, String>>();
 
         for (int i = 0; i < names.size(); i++) {
-            final var beatle = new HashMap<String, String>();
-            beatle.put("name", names.get(i));
-            beatle.put("instrument", instruments.get(i));
-            beatles.add(beatle);
+            final var nameAndInstrument = new HashMap<String, String>();
+            nameAndInstrument.put("name", names.get(i));
+            nameAndInstrument.put("instrument", instruments.get(i));
+            namesAndInstruments.add(nameAndInstrument);
         }
 
-        final var fabFour = beatles.stream()
+        final var beatles = namesAndInstruments.stream()
             .map(beatle -> new Beatle(beatle.get("name"), beatle.get("instrument")))
             .toList();
-        return new BeatlesResponse(fabFour);
+        return new BeatlesResponse(beatles);
     }
 }
