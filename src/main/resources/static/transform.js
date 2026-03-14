@@ -5,20 +5,16 @@ const xmlStringToDoc = (xmlString) => {
     return new DOMParser().parseFromString(xmlString, xmlMimeType);
 };
 
-const fetchXmlData = async (path) => {                  // '/beatles'
-    const response = await fetch(`${baseUrl}${path}`);
+const fetchXmlData = async (path) => {
+    const response = await fetch(baseUrl + path);
     return await response.text();
 };
 
-const fetchStylesheet = async (pathToXslFile) => {      // '/beatles.xsl'
-    const response = await fetch(`${baseUrl}${pathToXslFile}`);
+const fetchStylesheet = async (pathToXslFile) => {
+    const response = await fetch(baseUrl + pathToXslFile);
     return await response.text();
 };
  
-/**
- * path: '/beatles'
- * pathToXslFile: '/beatles.xsl'
- */
 export async function getTransformedXml(pathToXmlData, pathToStylesheet) {
     const stylesheetString = await fetchStylesheet(pathToStylesheet);
     const stylesheetDoc = xmlStringToDoc(stylesheetString);
