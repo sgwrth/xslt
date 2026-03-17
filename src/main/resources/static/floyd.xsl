@@ -8,6 +8,7 @@
 	<xsl:if test="count(PinkFloyd/Album) &gt;= 4">
 		<table>
 			<thead class="bg-grey">
+				<th>Index</th>
 				<th>Name</th>	
 				<th>Year</th>
 			</thead>
@@ -18,6 +19,12 @@
 	</xsl:if>
 </xsl:template>
 
+<xsl:template name="title">
+	<xsl:text>"</xsl:text>
+	<xsl:value-of select="title" />
+	<xsl:text>"</xsl:text>
+</xsl:template>
+
 <xsl:template match="PinkFloyd">
     <div>
 		<xsl:for-each select="Album">
@@ -25,7 +32,12 @@
 				<xsl:choose>
 					<xsl:when test="position() mod 2 = 0">
 						<td class="bg-light-grey">
-							<div><xsl:value-of select="title" /></div>
+							<xsl:value-of select="position()" />
+						</td>
+						<td class="bg-light-grey">
+							<div>
+								<xsl:call-template name="title" />
+							</div>
 						</td>
 						<td class="bg-light-grey">
 							<div><xsl:value-of select="yearOfRelease" /></div>
@@ -33,10 +45,17 @@
 					</xsl:when>
 					<xsl:otherwise>
 						<td>
-							<div><xsl:value-of select="title" /></div>
+							<xsl:value-of select="position()" />
 						</td>
 						<td>
-							<div><xsl:value-of select="yearOfRelease" /></div>
+							<div>
+								<xsl:call-template name="title" />
+							</div>
+						</td>
+						<td>
+							<div>
+								<xsl:value-of select="yearOfRelease" />
+							</div>
 						</td>
 					</xsl:otherwise>
 				</xsl:choose>
