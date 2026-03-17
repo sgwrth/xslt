@@ -9,3 +9,11 @@ table {
 td, th {
 	border: solid 1px #000;
 }
+
+.bg-grey {
+	background-color: #c0c0c0;
+}
+
+.bg-light-grey {
+	background-color: #f0f0f0;
+}

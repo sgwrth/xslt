@@ -6,7 +6,7 @@
 
 <xsl:template match="/">
 	<table>
-		<thead>
+		<thead class="bg-grey">
 			<th>Name</th>	
 			<th>Year</th>
 		</thead>
@@ -20,12 +20,24 @@
     <div>
         <xsl:for-each select="Album">
         	<tr>
-        		<td>
-					<div><xsl:value-of select="title" /></div>
-				</td>
-				<td>
-					<div><xsl:value-of select="yearOfRelease" /></div>
-				</td>
+				<xsl:choose>
+					<xsl:when test="position() mod 2 = 0">
+						<td class="bg-light-grey">
+							<div><xsl:value-of select="title" /></div>
+						</td>
+						<td class="bg-light-grey">
+							<div><xsl:value-of select="yearOfRelease" /></div>
+						</td>
+					</xsl:when>
+					<xsl:otherwise>
+						<td>
+							<div><xsl:value-of select="title" /></div>
+						</td>
+						<td>
+							<div><xsl:value-of select="yearOfRelease" /></div>
+						</td>
+					</xsl:otherwise>
+				</xsl:choose>
 			</tr>
         </xsl:for-each>
     </div>
