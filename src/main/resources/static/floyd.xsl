@@ -5,21 +5,23 @@
 <xsl:output method="html" encoding="UTF-8" /> 
 
 <xsl:template match="/">
-	<table>
-		<thead class="bg-grey">
-			<th>Name</th>	
-			<th>Year</th>
-		</thead>
-		<tbody>
-			<xsl:apply-templates select="PinkFloyd" />
-		</tbody>
-	</table>
+	<xsl:if test="count(PinkFloyd/Album) &gt;= 4">
+		<table>
+			<thead class="bg-grey">
+				<th>Name</th>	
+				<th>Year</th>
+			</thead>
+			<tbody>
+				<xsl:apply-templates select="PinkFloyd" />
+			</tbody>
+		</table>
+	</xsl:if>
 </xsl:template>
 
 <xsl:template match="PinkFloyd">
     <div>
-        <xsl:for-each select="Album">
-        	<tr>
+		<xsl:for-each select="Album">
+			<tr>
 				<xsl:choose>
 					<xsl:when test="position() mod 2 = 0">
 						<td class="bg-light-grey">
@@ -39,7 +41,7 @@
 					</xsl:otherwise>
 				</xsl:choose>
 			</tr>
-        </xsl:for-each>
+		</xsl:for-each>
     </div>
 </xsl:template>
 
