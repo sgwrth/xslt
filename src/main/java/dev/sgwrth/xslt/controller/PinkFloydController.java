@@ -1,6 +1,7 @@
 package dev.sgwrth.xslt.controller;
 
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +22,11 @@ public class PinkFloydController {
         albums.add(new PinkFloydAlbum("Wish You Were Here", 1975));
         albums.add(new PinkFloydAlbum("Obscured By Clouds", 1972));
         albums.add(new PinkFloydAlbum("A Momentary Lapse Of Reason", 1987));
-        return new PinkFloydAlbumResponse(albums);
+        albums.add(new PinkFloydAlbum("The Wall", 1979));
+        albums.add(new PinkFloydAlbum("Atom Heart Mother", 1970));
+        albums.add(new PinkFloydAlbum("Ummagumma", 1969));
+        return new PinkFloydAlbumResponse(albums.stream()
+            .sorted((a, b) -> a.yearOfRelease() - b.yearOfRelease())
+            .collect(Collectors.toList()));
     }
 }

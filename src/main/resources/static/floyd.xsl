@@ -38,9 +38,18 @@
 						</td>
 						<td class="{$bglightgrey}">
 							<div>
-								<xsl:call-template name="title">
-									<xsl:with-param name="delimiter" select="'`'" />
-								</xsl:call-template>
+								<xsl:choose>
+									<xsl:when test="yearOfRelease mod 2 = 0">
+										<xsl:call-template name="title">
+											<xsl:with-param name="delimiter" select="'`'" />
+										</xsl:call-template>
+									</xsl:when>
+									<xsl:otherwise>
+										<xsl:call-template name="title">
+											<xsl:with-param name="delimiter" select="'*'" />
+										</xsl:call-template>
+									</xsl:otherwise>
+								</xsl:choose>
 							</div>
 						</td>
 						<td class="{$bglightgrey}">
