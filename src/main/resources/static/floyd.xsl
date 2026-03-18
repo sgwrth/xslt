@@ -26,20 +26,21 @@
 </xsl:template>
 
 <xsl:template match="PinkFloyd">
+	<xsl:param name="bglightgrey" select="'bg-light-grey'" />
     <div>
 		<xsl:for-each select="Album">
 			<tr>
 				<xsl:choose>
 					<xsl:when test="position() mod 2 = 0">
-						<td class="bg-light-grey">
+						<td class="{$bglightgrey}">
 							<xsl:value-of select="position()" />
 						</td>
-						<td class="bg-light-grey">
+						<td class="{$bglightgrey}">
 							<div>
 								<xsl:call-template name="title" />
 							</div>
 						</td>
-						<td class="bg-light-grey">
+						<td class="{$bglightgrey}">
 							<div><xsl:value-of select="yearOfRelease" /></div>
 						</td>
 					</xsl:when>
