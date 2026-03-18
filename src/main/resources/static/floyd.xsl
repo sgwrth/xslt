@@ -20,9 +20,10 @@
 </xsl:template>
 
 <xsl:template name="title">
-	<xsl:text>"</xsl:text>
+	<xsl:param name="delimiter" />
+	<xsl:value-of select="$delimiter" />
 	<xsl:value-of select="title" />
-	<xsl:text>"</xsl:text>
+	<xsl:value-of select="$delimiter" />
 </xsl:template>
 
 <xsl:template match="PinkFloyd">
@@ -37,7 +38,9 @@
 						</td>
 						<td class="{$bglightgrey}">
 							<div>
-								<xsl:call-template name="title" />
+								<xsl:call-template name="title">
+									<xsl:with-param name="delimiter" select="'`'" />
+								</xsl:call-template>
 							</div>
 						</td>
 						<td class="{$bglightgrey}">
@@ -50,7 +53,9 @@
 						</td>
 						<td>
 							<div>
-								<xsl:call-template name="title" />
+								<xsl:call-template name="title">
+									<xsl:with-param name="delimiter" select="'^'" />
+								</xsl:call-template>
 							</div>
 						</td>
 						<td>
