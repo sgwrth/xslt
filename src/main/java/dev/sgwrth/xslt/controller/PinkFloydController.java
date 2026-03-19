@@ -26,7 +26,6 @@ public class PinkFloydController {
         albums.add(new PinkFloydAlbum("Atom Heart Mother", 1970));
         albums.add(new PinkFloydAlbum("Ummagumma", 1969));
         return new PinkFloydAlbumResponse(albums.stream()
-            .sorted((a, b) -> a.yearOfRelease() - b.yearOfRelease())
-            .collect(Collectors.toList()));
+            .toList());
     }
 }

@@ -30,6 +30,7 @@
 	<xsl:param name="bglightgrey" select="'bg-light-grey'" />
     <div>
 		<xsl:for-each select="Album">
+			<xsl:sort select="yearOfRelease" />
 			<tr>
 				<xsl:choose>
 					<xsl:when test="position() mod 2 = 0">
