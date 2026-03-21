@@ -1,7 +1,6 @@
 package dev.sgwrth.xslt.controller;
 
 import java.util.ArrayList;
-import java.util.stream.Collectors;
 
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,7 +24,6 @@ public class PinkFloydController {
         albums.add(new PinkFloydAlbum("The Wall", 1979));
         albums.add(new PinkFloydAlbum("Atom Heart Mother", 1970));
         albums.add(new PinkFloydAlbum("Ummagumma", 1969));
-        return new PinkFloydAlbumResponse(albums.stream()
-            .toList());
+        return new PinkFloydAlbumResponse(albums.stream().toList());
     }
 }
