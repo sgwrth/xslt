@@ -29,7 +29,6 @@
 
 <xsl:template name="countdown">
     <xsl:param name="n" />
-
     <xsl:if test="$n &gt; 0">
         <p>
             <xsl:value-of select="$n" />

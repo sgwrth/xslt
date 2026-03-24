@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+
+<?xml-stylesheet type="text/xsl" href="./grouping.xsl"?>
+
+<employees>
+    <employee>
+        <lastname>Smith</lastname>
+        <firstname>Tom</firstname>
+        <department>1</department>
+    </employee>
+    <employee>
+        <lastname>Hartmann</lastname>
+        <firstname>Steven</firstname>
+        <department>2</department>
+    </employee>
+    <employee>
+        <lastname>Miller</lastname>
+        <firstname>Fred</firstname>
+        <department>2</department>
+    </employee>
+    <employee>
+        <lastname>Johnson</lastname>
+        <firstname>Peter</firstname>
+        <department>3</department>
+    </employee>
+    <employee>
+        <lastname>Henderson</lastname>
+        <firstname>Reginald</firstname>
+        <department>3</department>
+    </employee>
+    <employee>
+        <lastname>King</lastname>
+        <firstname>Patrick</firstname>
+        <department>4</department>
+    </employee>
+</employees>
